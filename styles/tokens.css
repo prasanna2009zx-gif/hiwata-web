@@ -1,0 +1,131 @@
+/* ==========================================================================
+   HIWATA — Rising Spark Design Tokens
+   All colours, typography, spacing, radii, and motion constants live here.
+   Component stylesheets read these tokens exclusively.
+   ========================================================================== */
+
+:root {
+  /* Core palette (exact brief specification) */
+  --bg: #08111F;
+  --bg-2: #0C1A2E;
+  --bg-3: #101F36;
+  --fg: #F4F7FA;
+  --muted: #A9B6C6;
+  --silver: #CBD3DC;
+  --accent: #E58A3A;
+  --blue: #3C78D8;
+  --line: rgba(203, 211, 220, 0.16);
+  --pill-bg: #E58A3A;
+  --pill-fg: #08111F;
+
+  /* Derived shades & translucent mixes (no new hues introduced) */
+  --bg-glass: color-mix(in srgb, var(--bg) 78%, transparent);
+  --bg-glass-strong: color-mix(in srgb, var(--bg) 88%, transparent);
+  --bg-glass-soft: color-mix(in srgb, var(--bg) 48%, transparent);
+  /* #0A0D14 dark glass card tokens (middle HIWATA sections) */
+  --glass-obsidian: #0A0D14;
+  --glass-card: color-mix(in srgb, var(--glass-obsidian) 76%, transparent);
+  --glass-card-strong: color-mix(in srgb, var(--glass-obsidian) 86%, transparent);
+  --glass-card-hover: color-mix(in srgb, var(--glass-obsidian) 66%, var(--bg-3));
+  --glass-card-inset: color-mix(in srgb, var(--glass-obsidian) 92%, #000000);
+  --glass-border: color-mix(in srgb, var(--silver) 18%, transparent);
+  --glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent);
+  --bg-code: color-mix(in srgb, var(--bg) 75%, #000000);
+  --bg-2-soft: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  --bg-2-fade: color-mix(in srgb, var(--bg-2) 55%, transparent);
+  --bg-2-band: color-mix(in srgb, var(--bg-2) 52%, transparent);
+  --fg-soft: color-mix(in srgb, var(--fg) 82%, transparent);
+  --muted-soft: color-mix(in srgb, var(--muted) 72%, transparent);
+  --silver-line: color-mix(in srgb, var(--silver) 30%, transparent);
+  --silver-strong: color-mix(in srgb, var(--silver) 45%, transparent);
+  --silver-dim: color-mix(in srgb, var(--silver) 14%, transparent);
+  --silver-hair: color-mix(in srgb, var(--silver) 10%, transparent);
+  --silver-stroke: color-mix(in srgb, var(--silver) 18%, transparent);
+  --silver-faint: color-mix(in srgb, var(--silver) 28%, transparent);
+  --accent-bright: color-mix(in srgb, var(--accent) 82%, #FFFFFF);
+  --accent-warm: color-mix(in srgb, var(--accent) 68%, #FFFFFF);
+  --accent-deep: color-mix(in srgb, var(--accent) 72%, var(--bg));
+  --accent-ink: color-mix(in srgb, var(--accent) 52%, var(--bg));
+  --accent-glow: color-mix(in srgb, var(--accent) 58%, transparent);
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 65%, transparent);
+  --accent-border-soft: color-mix(in srgb, var(--accent) 55%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 24%, transparent);
+  --blue-bright: color-mix(in srgb, var(--blue) 78%, #FFFFFF);
+  --blue-soft: color-mix(in srgb, var(--blue) 56%, #FFFFFF);
+  --blue-deep: color-mix(in srgb, var(--blue) 74%, var(--bg));
+  --blue-tint: color-mix(in srgb, var(--blue) 12%, transparent);
+  --blue-border: color-mix(in srgb, var(--blue) 78%, transparent);
+  --shadow-color: color-mix(in srgb, var(--bg) 60%, #000000);
+  --backdrop-color: color-mix(in srgb, var(--bg) 76%, #000000);
+
+  /* Typography */
+  --font-display: 'Inter Tight', system-ui, sans-serif;
+  --font-text: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif: 'Newsreader', Georgia, serif;
+
+  /* Fluid type scale (375px -> 1440px) */
+  --text-xs: clamp(0.64rem, 0.62rem + 0.08vw, 0.72rem);
+  --text-sm: clamp(0.84rem, 0.82rem + 0.09vw, 0.92rem);
+  --text-base: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
+  --text-lede: clamp(1rem, 0.94rem + 0.25vw, 1.15rem);
+  --text-h3: clamp(1.22rem, 1.14rem + 0.28vw, 1.4rem);
+  --text-h2: clamp(2.1rem, 1.42rem + 2.8vw, 3.8rem);
+  --text-h1: clamp(2.55rem, 1.6rem + 3.9vw, 5.15rem);
+  --text-cta: clamp(2.5rem, 1.3rem + 5.1vw, 5.85rem);
+  --text-stat: clamp(2.55rem, 1.85rem + 2.9vw, 4.4rem);
+  --text-kpi: clamp(1.25rem, 1.16rem + 0.3vw, 1.45rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-sec: clamp(4.5rem, 9.5vw, 8.25rem);
+
+  /* Radii scale */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Elevation shadows */
+  --shadow-accent: 0 10px 30px -12px var(--accent-glow);
+  --shadow-card-hover: 0 24px 60px -34px var(--accent-glow);
+  --shadow-featured: 0 30px 80px -40px var(--accent-glow);
+  --shadow-stage: 0 40px 90px -50px var(--shadow-color);
+  --shadow-dialog: 0 36px 96px -24px var(--shadow-color);
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: clamp(16px, 3vw, 24px);
+  --header-h: 68px;
+
+  /* Layers */
+  --z-bg: -3;
+  --z-stage: -2;
+  --z-frame: 0;
+  --z-orbit: 1;
+  --z-copy: 2;
+  --z-reticle: 3;
+  --z-header: 50;
+  --z-drawer: 60;
+  --z-modal: 90;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-reveal: 560ms;
+}

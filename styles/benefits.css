@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Benefits Section (3-Column Feature Cards)
+   ========================================================================== */
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-card-strong), var(--glass-card));
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              background-color var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--accent-border-soft);
+  background: linear-gradient(180deg, var(--glass-card-hover), var(--glass-card));
+  box-shadow: var(--glass-highlight), var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card .idx {
+  color: var(--accent);
+}
+
+.card-metric {
+  text-align: right;
+  display: grid;
+  gap: 2px;
+}
+
+.card-metric strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-metric span {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.illus {
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  padding: 12px 10px;
+  background: radial-gradient(120% 100% at 50% 0%, var(--blue-tint), transparent 70%), var(--glass-card-inset);
+}
+
+.illus svg {
+  width: 100%;
+  height: auto;
+}
+
+.illus .il-dash {
+  animation: lw-dash-sm 1.4s linear infinite;
+}
+
+@keyframes lw-dash-sm {
+  to { stroke-dashoffset: -18; }
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.56;
+}
+
+@media (max-width: 960px) {
+  .cards3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+
+  .illus .il-dash {
+    animation: none;
+  }
+}

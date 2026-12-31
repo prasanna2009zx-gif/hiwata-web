@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HIWATA — Rising Spark</title>
+  <meta name="description" content="HIWATA — Rising Spark pairs AI labs, core tech tracks, and live mentorship with an interactive learning-path studio." />
+  <meta name="theme-color" content="#08111F" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HIWATA — Rising Spark" />
+  <meta property="og:description" content="HIWATA — Rising Spark. AI, tech, and student education built to ship." />
+  <meta property="og:site_name" content="HIWATA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HIWATA — Rising Spark" />
+  <meta name="twitter:description" content="HIWATA — Rising Spark. AI, tech, and student education built to ship." />
+
+  <!-- HIWATA winged favicon (#0A0D14 badge, #F4F7FA wings, #E58A3A accent) -->
+  <link rel="icon" type="image/png" href="assets/hiwata-favicon.png" />
+  <link rel="apple-touch-icon" href="assets/hiwata-favicon.png" />
+
+  <!-- Fonts with font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" />
+
+  <!-- Critical above-the-fold tokens & prevent FOUC -->
+  <style>
+    html{background:#08111F;color:#F4F7FA}
+    body{margin:0;background:#08111F;color:#F4F7FA;font-family:'Inter Tight',system-ui,sans-serif}
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Modular stylesheets -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/header.css" />
+  <link rel="stylesheet" href="styles/hero.css" />
+  <link rel="stylesheet" href="styles/benefits.css" />
+  <link rel="stylesheet" href="styles/builder.css" />
+  <link rel="stylesheet" href="styles/connectors.css" />
+  <link rel="stylesheet" href="styles/reliability.css" />
+  <link rel="stylesheet" href="styles/pricing.css" />
+  <link rel="stylesheet" href="styles/cta.css" />
+  <link rel="stylesheet" href="styles/footer.css" />
+  <link rel="stylesheet" href="styles/modals.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="nav" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="HIWATA — Rising Spark">
+        <img class="logo-wings" src="assets/hiwata-wings.png" width="48" height="26" alt="" />
+        <span class="logo-text">HIWATA<small class="logo-sub">Rising Spark</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#benefits">Product</a>
+        <a href="#build">Build</a>
+        <a href="#connectors">Connectors</a>
+        <a href="#reliability">Reliability</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-signin" data-open-modal="signin">Sign in</button>
+        <button type="button" class="pill solid sm" data-open-modal="signup">Start free</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="sheet" id="mobileSheet" aria-label="Mobile navigation" aria-hidden="true">
+    <nav class="sheet-links" aria-label="Mobile primary">
+      <a href="#benefits">Product <span aria-hidden="true">↗</span></a>
+      <a href="#build">Build <span aria-hidden="true">↗</span></a>
+      <a href="#connectors">Connectors <span aria-hidden="true">↗</span></a>
+      <a href="#reliability">Reliability <span aria-hidden="true">↗</span></a>
+      <a href="#pricing">Pricing <span aria-hidden="true">↗</span></a>
+      <button type="button" data-open-modal="signin">Sign in <span aria-hidden="true">→</span></button>
+    </nav>
+    <div class="sheet-foot">
+      <button type="button" class="pill solid" data-open-modal="signup">
+        <span>Start free</span>
+        <span class="pill-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cursor-following invert lens reticle (desktop pointer only) -->
+  <div class="reticle" id="heroReticle" aria-hidden="true">
+    <span>INVERT</span>
+  </div>
+
+  <main id="main">
+    <!-- ================================================================
+         Section 1: Hero
+         ================================================================ -->
+    <section id="hero" class="hero" data-video-state="loading" aria-labelledby="hero-title">
+      <!-- Clean fallback state if hosted video fails or network is blocked -->
+      <div class="hero-video-fallback" aria-hidden="true"></div>
+
+      <!-- Hosted Metal Rings background video -->
+      <video
+        id="heroVideo"
+        class="hero-video"
+        src="https://www.draftly.space/preset-sites/linkworks/media/metal-rings.mp4"
+        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='70%25' cy='50%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%23E58A3A' stop-opacity='0.22'/%3E%3Cstop offset='52%25' stop-color='%233C78D8' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%230A0D14' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='%230A0D14'/%3E%3Crect width='1440' height='900' fill='url(%23g1)'/%3E%3Ccircle cx='980' cy='430' r='220' fill='none' stroke='%23CBD3DC' stroke-opacity='0.14' stroke-width='28'/%3E%3Ccircle cx='1060' cy='490' r='185' fill='none' stroke='%23E58A3A' stroke-opacity='0.22' stroke-width='22'/%3E%3C/svg%3E"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      ></video>
+
+      <!-- Outlined giant watermark -->
+      <div class="giant" id="heroGiant" aria-hidden="true">HIWATA</div>
+
+      <!-- WebGL-treated 3D metallic rings shader canvas -->
+      <canvas class="stage" id="heroCanvas" aria-hidden="true"></canvas>
+
+      <!-- Technical corner brackets & ruler ticks -->
+      <svg class="hero-frame" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path class="fr-brk" d="M20 118V86h32M1388 86h32v32M20 848v32h32M1388 880h32v-32" />
+        <line class="fr-cross" x1="972" y1="86" x2="972" y2="880" />
+        <line class="fr-cross" x1="20" y1="450" x2="1420" y2="450" />
+        <g class="fr-tick">
+          <path d="M972 150h10M972 270h10M972 390h10M972 510h10M972 630h10M972 750h10" />
+          <path d="M732 450v10M852 450v10M1092 450v10M1212 450v10M1332 450v10" />
+        </g>
+        <text class="fr-t" x="24" y="76">HW-27 / SPARK ASSY</text>
+        <text class="fr-t" id="heroCoords" x="1416" y="76" text-anchor="end">AX 0.68 · AY 0.50</text>
+      </svg>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="chip mono">
+            <span class="dot" aria-hidden="true"></span>
+            Integration platform · 24 connectors · 0 CSV exports
+          </span>
+
+          <h1 id="hero-title">
+            Every tool, finally
+            <em>on speaking terms.</em>
+          </h1>
+
+          <p class="hero-lede">
+            Hiwata wires your business apps together with typed, observable flows. A deal closes, the invoice drafts itself, the ticket opens, the team gets told. Nobody emails a spreadsheet called final_v3.
+          </p>
+
+          <div class="cta-row">
+            <button type="button" class="pill solid" data-open-modal="signup">
+              <span>Start free</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+            <a class="pill ghost" href="#build">Build a connection</a>
+          </div>
+
+          <div class="proof-kpis" aria-label="Platform highlights">
+            <div class="kpi">
+              <strong>99.99%</strong>
+              <span class="mono">Delivery</span>
+            </div>
+            <div class="kpi">
+              <strong>41 ms</strong>
+              <span class="mono">median hop</span>
+            </div>
+            <div class="kpi">
+              <strong>SOC 2</strong>
+              <span class="mono">Type II</span>
+            </div>
+          </div>
+
+          <p class="hero-note mono">Free plan. No card. First flow in about six minutes.</p>
+        </div>
+
+        <!-- Interactive Orbit SVG of 10 app nodes -->
+        <div class="orbit-wrap">
+          <svg
+            id="orbit"
+            class="orbit"
+            viewBox="0 0 600 600"
+            role="group"
+            aria-label="Interactive orbit diagram showing 10 connected apps routed through three ring ports"
+          >
+            <circle class="track" cx="300" cy="300" r="214" />
+            <circle class="track t2" cx="300" cy="300" r="268" />
+            <circle class="bus" cx="300" cy="300" r="160" />
+            <g id="orbitLinks"></g>
+            <g id="orbitPorts"></g>
+            <g id="orbitPackets"></g>
+            <g id="orbitNodes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom live telemetry strip -->
+      <div class="hero-strip">
+        <div class="container hero-strip-inner mono">
+          <div class="strip-metrics">
+            <span class="strip-live"><span class="dot" aria-hidden="true"></span> LIVE</span>
+            <span><b id="statEventsSec">18,442</b> events/s</span>
+            <span><b id="statLiveFlows">3,206</b> live flows</span>
+            <span><b id="statHopP50">41</b> ms p50</span>
+          </div>
+          <span class="strip-readout" id="orbitReadout" aria-live="polite">Hover a node to trace its link</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: Benefits
+         ================================================================ -->
+    <section id="benefits" class="sec benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="eyebrow mono">Why Hiwata · Rising Spark</span>
+          <h2 id="benefits-title">Learning you can <em>actually run.</em></h2>
+          <p class="lede">HIWATA — Rising Spark pairs AI labs, core tech tracks, and student mentorship so every project ships.</p>
+        </header>
+
+        <div class="cards3">
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="idx mono">01</span>
+              <div class="card-metric">
+                <strong>6 min</strong>
+                <span class="mono">first working app</span>
+              </div>
+            </div>
+            <div class="illus" aria-hidden="true">
+              <svg viewBox="0 0 240 110" fill="none">
+                <rect x="14" y="31" width="52" height="48" rx="10" fill="#0C1A2E" stroke="#CBD3DC" stroke-opacity="0.32" />
+                <rect x="27" y="45" width="26" height="4" rx="2" fill="#A9B6C6" fill-opacity="0.65" />
+                <rect x="27" y="55" width="18" height="4" rx="2" fill="#A9B6C6" fill-opacity="0.4" />
+                <line class="il-dash" x1="66" y1="55" x2="174" y2="55" stroke="#E58A3A" stroke-width="1.8" stroke-dasharray="4 5" stroke-linecap="round" />
+                <circle cx="113" cy="55" r="14" stroke="#3C78D8" stroke-width="2" fill="#0A0D14" />
+                <circle cx="127" cy="55" r="14" stroke="#E58A3A" stroke-width="2" fill="#0A0D14" fill-opacity="0.65" />
+                <rect x="174" y="31" width="52" height="48" rx="10" fill="#0C1A2E" stroke="#CBD3DC" stroke-opacity="0.32" />
+                <path d="M191 55l6 6 12-12" stroke="#E58A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Build in minutes, not semesters</h3>
+            <p>Pick a track and a starter lab. Python, GPU notebooks, datasets and review arrive pre-wired, so your evening stays yours.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="idx mono">02</span>
+              <div class="card-metric">
+                <strong>100%</strong>
+                <span class="mono">projects reviewed</span>
+              </div>
+            </div>
+            <div class="illus" aria-hidden="true">
+              <svg viewBox="0 0 240 110" fill="none">
+                <path d="M52 24c-11 0-14 6-14 14v9c0 5-4 8-8 8 4 0 8 3 8 8v9c0 8 3 14 14 14" stroke="#CBD3DC" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M188 24c11 0 14 6 14 14v9c0 5 4 8 8 8-4 0-8 3-8 8v9c0 8-3 14-14 14" stroke="#CBD3DC" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="68" y="30" width="44" height="5" rx="2.5" fill="#3C78D8" fill-opacity="0.75" />
+                <rect x="120" y="30" width="42" height="5" rx="2.5" fill="#E58A3A" fill-opacity="0.85" />
+                <rect x="68" y="46" width="32" height="5" rx="2.5" fill="#CBD3DC" fill-opacity="0.5" />
+                <rect x="108" y="46" width="58" height="5" rx="2.5" fill="#CBD3DC" fill-opacity="0.25" />
+                <rect x="68" y="62" width="52" height="5" rx="2.5" fill="#3C78D8" fill-opacity="0.6" />
+                <rect x="128" y="62" width="26" height="5" rx="2.5" fill="#CBD3DC" fill-opacity="0.45" />
+                <rect x="68" y="78" width="40" height="5" rx="2.5" fill="#CBD3DC" fill-opacity="0.3" />
+                <circle cx="172" cy="76" r="13" fill="#0C1A2E" stroke="#E58A3A" stroke-width="1.8" />
+                <path d="M166.5 76l3.8 3.8 7.2-7.4" stroke="#E58A3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Grounded from end to end</h3>
+            <p>Every submission is tested against real specs and rubric checks. Confusion surfaces early in your sandbox instead of during an interview.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-top">
+              <span class="idx mono">03</span>
+              <div class="card-metric">
+                <strong>30 days</strong>
+                <span class="mono">mentor replay</span>
+              </div>
+            </div>
+            <div class="illus" aria-hidden="true">
+              <svg viewBox="0 0 240 110" fill="none">
+                <rect x="26" y="25" width="118" height="14" rx="7" fill="#3C78D8" fill-opacity="0.28" stroke="#3C78D8" stroke-opacity="0.7" />
+                <rect x="54" y="48" width="128" height="14" rx="7" fill="#CBD3DC" fill-opacity="0.14" stroke="#CBD3DC" stroke-opacity="0.48" />
+                <rect x="78" y="71" width="94" height="14" rx="7" fill="#E58A3A" fill-opacity="0.24" stroke="#E58A3A" stroke-opacity="0.82" />
+                <path d="M198 46a16 16 0 1 1-4.8-11.4" stroke="#E58A3A" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M193 27l.4 7.8 7.8-.6" stroke="#E58A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Feedback by default</h3>
+            <p>Every lab keeps a trace, a code diff and a mentor replay. When you get stuck, you get a nudge in seconds instead of waiting till Tuesday.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: Build a learning path
+         ================================================================ -->
+    <section id="build" class="sec build" aria-labelledby="build-title">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="eyebrow mono">HIWATA · Try it, no signup</span>
+          <h2 id="build-title">Build a <em>learning path.</em></h2>
+          <p class="lede">Pick a starting skill, a project milestone and a career goal. We draw the path and show the syllabus packet your studio creates. Real tracks, zero fluff.</p>
+        </header>
+
+        <div id="builder" class="builder" data-reveal>
+          <div class="b-controls">
+            <div class="field">
+              <label class="mono" for="bSource">When you start with</label>
+              <div class="select-wrap">
+                <select id="bSource" name="source"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="mono" for="bTrigger">Milestone</label>
+              <div class="select-wrap">
+                <select id="bTrigger" name="trigger"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="mono" for="bDest">Ship toward</label>
+              <div class="select-wrap">
+                <select id="bDest" name="destination"></select>
+              </div>
+            </div>
+
+            <button type="button" id="bRun" class="pill ghost b-run">
+              <span>Run sample path</span>
+              <span class="run-ico" aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <div class="b-cta">
+            <button type="button" class="pill solid" data-open-modal="signup">
+              <span>Start free</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+            <p>Like the shape of it? Your first lab takes about six minutes.</p>
+          </div>
+
+          <div class="b-stage">
+            <div class="b-flow">
+              <svg id="bFlow" viewBox="0 0 720 210" role="img" aria-label="Learning path preview from starting skill through Hiwata studio to target track">
+                <!-- Arcs -->
+                <path id="fArcLeft" class="f-arc f-arc-left" d="M138 105 C210 105, 240 105, 314 105" />
+                <path id="fArcRight" class="f-arc f-arc-right" d="M406 105 C480 105, 510 105, 582 105" />
+
+                <!-- Animated packets along arcs -->
+                <g id="bPackets"></g>
+
+                <!-- Event / Action top tags -->
+                <text id="fEventLabel" x="226" y="80" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#E58A3A">notebook.passed</text>
+                <text id="fActionLabel" x="494" y="80" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#E58A3A">deploy AI app</text>
+
+                <!-- Source Node -->
+                <g transform="translate(96, 105)">
+                  <circle r="38" fill="#0C1A2E" stroke="#E58A3A" stroke-opacity="0.78" stroke-width="1.6" />
+                  <g id="fSourceIcon" transform="translate(-12, -12) scale(1.2)" color="#F4F7FA" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></g>
+                  <text id="fSourceName" y="62" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="500" fill="#F4F7FA">Python Core</text>
+                  <text y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#A9B6C6" letter-spacing="0.08em">START</text>
+                </g>
+
+                <!-- Center Hiwata Winged Hub -->
+                <g transform="translate(360, 105)">
+                  <circle r="54" fill="#0A0D14" stroke="#CBD3DC" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4" />
+                  <circle r="38" fill="#0A0D14" stroke="#E58A3A" stroke-opacity="0.52" stroke-width="1.4" />
+                  <image href="assets/hiwata-wings.png" x="-30" y="-17" width="60" height="32" preserveAspectRatio="xMidYMid meet" />
+                  <text y="72" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#CBD3DC" letter-spacing="0.14em">HIWATA</text>
+                </g>
+
+                <!-- Pipeline stages -->
+                <g transform="translate(360, 26)">
+                  <text class="f-step" id="stepValidate" x="-78" y="0" text-anchor="middle">LEARN</text>
+                  <text class="f-step" x="-39" y="0" text-anchor="middle">·</text>
+                  <text class="f-step" id="stepMap" x="0" y="0" text-anchor="middle">BUILD</text>
+                  <text class="f-step" x="39" y="0" text-anchor="middle">·</text>
+                  <text class="f-step" id="stepDeliver" x="78" y="0" text-anchor="middle">SHIP</text>
+                </g>
+
+                <!-- Destination Node -->
+                <g transform="translate(624, 105)">
+                  <circle r="38" fill="#0C1A2E" stroke="#3C78D8" stroke-opacity="0.85" stroke-width="1.6" />
+                  <g id="fDestIcon" transform="translate(-12, -12) scale(1.2)" color="#F4F7FA" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></g>
+                  <g id="fCheck" class="f-check on" transform="translate(26, -26)">
+                    <circle r="11" fill="#3C78D8" stroke="#0A0D14" stroke-width="2" />
+                    <path d="M-4.5 0.2l3 3 6-6.2" fill="none" stroke="#F4F7FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <text id="fDestName" y="62" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="500" fill="#F4F7FA">LLM Apps</text>
+                  <text y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#A9B6C6" letter-spacing="0.08em">TARGET</text>
+                </g>
+              </svg>
+
+              <div class="b-status mono" id="bStatus" aria-live="polite">
+                <strong>200 OK</strong>
+                <span>·</span>
+                <span id="bLatency">35 ms</span>
+                <span>·</span>
+                <span>1 path generated</span>
+                <span class="sr-only">learn · build · ship</span>
+              </div>
+            </div>
+
+            <div class="b-json">
+              <div class="b-json-head">
+                <div class="b-json-title mono">
+                  <span class="tl" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>syllabus.json</span>
+                </div>
+                <button type="button" id="bCopy" class="copy-btn">Copy syllabus</button>
+              </div>
+              <pre><code id="bCode" tabindex="0" aria-label="Sample syllabus JSON packet"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Learning Tracks
+         ================================================================ -->
+    <section id="connectors" class="sec connectors" aria-labelledby="connectors-title">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="eyebrow mono">HIWATA Tracks</span>
+          <h2 id="connectors-title">24 skills. <em>One</em> studio.</h2>
+          <p class="lede">Every track shares the same hands-on workspace and project format, so jumping from Python to LLMs is a switch, not a restart.</p>
+        </header>
+
+        <div class="conn-bar" data-reveal>
+          <div class="chips" id="chips" role="group" aria-label="Filter learning tracks by category"></div>
+          <p class="conn-count mono" id="connCount" aria-live="polite">Showing 24 of 24</p>
+        </div>
+
+        <div class="conn-grid" id="connGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Reliability
+         ================================================================ -->
+    <section id="reliability" class="sec reliability" aria-labelledby="reliability-title">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="eyebrow mono">Reliability</span>
+          <h2 id="reliability-title">Boring in <em>all</em> the right places.</h2>
+          <p class="lede">Integration is plumbing. Plumbing should be dull, quiet and always on.</p>
+        </header>
+
+        <div class="stats4" data-reveal>
+          <div class="stat">
+            <div class="stat-n" data-count="99.99" data-decimals="2" data-suffix="%">99.99%</div>
+            <p>Delivery success, trailing 12 months</p>
+          </div>
+          <div class="stat">
+            <div class="stat-n" data-count="41" data-decimals="0" data-suffix=" ms">41 ms</div>
+            <p>Median hop latency, p50</p>
+          </div>
+          <div class="stat">
+            <div class="stat-n" data-count="2.4" data-decimals="1" data-suffix=" B">2.4 B</div>
+            <p>Events delivered every month</p>
+          </div>
+          <div class="stat">
+            <div class="stat-n" data-count="0" data-decimals="0" data-suffix="">0</div>
+            <p>Events lost since launch. Duplicates are deduped, not hidden.</p>
+          </div>
+        </div>
+
+        <div class="rel-lower" data-reveal>
+          <div class="uptime">
+            <div class="uptime-head">
+              <strong class="mono">Last 90 days</strong>
+              <span>Two incidents, both written up in plain English.</span>
+            </div>
+            <div class="bars" id="bars" role="group" aria-label="90-day uptime history"></div>
+            <p class="uptime-detail mono" id="uptimeDetail" aria-live="polite">Day 1–90 · Hover or select any bar for status detail</p>
+          </div>
+
+          <ul class="guarantees">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" stroke-opacity="0.7" />
+                <path d="M6.5 10.2l2.3 2.3 4.8-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Exactly-once delivery with idempotency keys</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" stroke-opacity="0.7" />
+                <path d="M6.5 10.2l2.3 2.3 4.8-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Jittered retries, then a dead-letter queue you can replay</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" stroke-opacity="0.7" />
+                <path d="M6.5 10.2l2.3 2.3 4.8-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Regional failover in under 30 seconds</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" stroke-opacity="0.7" />
+                <path d="M6.5 10.2l2.3 2.3 4.8-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>EU and US data residency, your pick</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: Pricing
+         ================================================================ -->
+    <section id="pricing" class="sec pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="eyebrow mono">Pricing</span>
+          <h2 id="pricing-title">Pay for runs, <em>not</em> for opinions.</h2>
+          <p class="lede">Free until it is useful. Then flat, predictable tiers. No per-connector tax.</p>
+        </header>
+
+        <div class="toggle" role="group" aria-label="Billing interval" data-reveal>
+          <button type="button" id="billMonthly" data-bill="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" id="billAnnual" data-bill="annual" aria-pressed="false">
+            Annual <em>save 20%</em>
+          </button>
+        </div>
+
+        <p class="sr-only" id="priceLive" aria-live="polite"></p>
+
+        <div class="tiers" data-reveal>
+          <article class="tier">
+            <div class="tier-head">
+              <h3>Free</h3>
+              <p>For the weekend project and the curious.</p>
+            </div>
+            <div class="price">
+              <strong data-price="free">$0</strong>
+              <span>/ month</span>
+            </div>
+            <p class="tier-runs mono">5 flows · 10,000 runs a month</p>
+            <ul class="tier-list">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All 24 connectors</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>7-day run history</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Schema checks on every run</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Community support</span></li>
+            </ul>
+            <button type="button" class="pill ghost" data-open-modal="signup">
+              <span>Start free</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="tier featured">
+            <span class="badge">Most picked</span>
+            <div class="tier-head">
+              <h3>Team</h3>
+              <p>For teams whose spreadsheets have started a union.</p>
+            </div>
+            <div class="price">
+              <strong data-price="team">$49</strong>
+              <span>/ month</span>
+            </div>
+            <p class="tier-runs mono">Unlimited flows · 500,000 runs</p>
+            <ul class="tier-list">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Schema registry and versioning</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30-day replay and diff</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Staging and production environments</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email and chat support</span></li>
+            </ul>
+            <button type="button" class="pill solid" data-open-modal="signup">
+              <span>Start 14-day trial</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="tier">
+            <div class="tier-head">
+              <h3>Scale</h3>
+              <p>For the people who get paged.</p>
+            </div>
+            <div class="price">
+              <strong class="custom" data-price="scale">Custom</strong>
+            </div>
+            <p class="tier-runs mono">Volume pricing · 99.99% SLA</p>
+            <ul class="tier-list">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SSO and SCIM provisioning</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit log export</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regional data residency</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dedicated support channel</span></li>
+            </ul>
+            <button type="button" class="pill ghost" data-open-modal="contact">
+              <span>Talk to us</span>
+              <span class="pill-arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="pricing-note">Overage is $0.40 per 1,000 runs. We email you before it matters.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 7: Final CTA
+         ================================================================ -->
+    <section id="signup" class="sec cta" aria-labelledby="cta-title">
+      <div class="cta-band" aria-hidden="true">
+        <canvas id="bandCanvas"></canvas>
+      </div>
+
+      <div class="container cta-inner" data-reveal>
+        <h2 id="cta-title">Make your tools <em>talk.</em></h2>
+        <p class="lede">Start free. Connect your first two apps before your coffee cools.</p>
+
+        <form id="ctaForm" class="cta-form" novalidate>
+          <label class="sr-only" for="ctaEmail">Work email</label>
+          <input
+            id="ctaEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            aria-describedby="ctaMsg"
+          />
+          <button type="submit" class="pill solid" id="ctaSubmit">
+            <span>Start free</span>
+            <span class="pill-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p id="ctaMsg" class="form-msg mono" aria-live="polite"></p>
+        <p class="cta-fine mono">No card. Cancel by doing nothing.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="#top" aria-label="HIWATA — Rising Spark home">
+            <img class="foot-logo-img" src="assets/hiwata-logo.png" width="156" height="128" alt="HIWATA — Rising Spark" loading="lazy" />
+          </a>
+        </div>
+
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="#build">Flows</a></li>
+              <li><a href="#connectors">Connectors</a></li>
+              <li><a href="#benefits">Schema registry</a></li>
+              <li><a href="#reliability">Replay</a></li>
+              <li><a href="#reliability">Changelog</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="#benefits">About</a></li>
+              <li><a href="#signup">Careers</a></li>
+              <li><a href="#reliability">Security</a></li>
+              <li><a href="#pricing" data-open-modal="contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3>Developers</h3>
+            <ul>
+              <li><a href="#build">Docs</a></li>
+              <li><a href="#build">API reference</a></li>
+              <li><a href="#reliability">Status</a></li>
+              <li><a href="#connectors">Community</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom mono">
+        <span>© 2026 HIWATA — Rising Spark</span>
+        <div class="foot-legal">
+          <a href="#reliability">Privacy</a>
+          <a href="#pricing">Terms</a>
+          <a href="#reliability">DPA</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Start Free / Workspace Signup Dialog -->
+  <div class="modal-backdrop" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-brand mono">
+        <img src="assets/hiwata-wings.png" width="38" height="20" alt="" />
+        <span>HIWATA · Rising Spark</span>
+      </div>
+      <div class="modal-head">
+        <h2 id="signupTitle">Start free</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">×</button>
+      </div>
+      <p>Create your workspace and launch your first lab in about six minutes.</p>
+      <form class="modal-form" id="signupForm" novalidate>
+        <label>
+          Work or student email
+          <input type="email" id="signupEmail" name="email" autocomplete="email" placeholder="you@company.com" aria-describedby="signupMsg" />
+        </label>
+        <button type="submit" class="pill solid">
+          <span>Create workspace</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="modal-msg mono" id="signupMsg" aria-live="polite"></p>
+        <p class="modal-fine mono">No card. Cancel by doing nothing.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sign In Dialog -->
+  <div class="modal-backdrop" id="signinModal" role="dialog" aria-modal="true" aria-labelledby="signinTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="signinTitle">Sign in</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">×</button>
+      </div>
+      <p>Enter your work email and we will send a single-use sign-in link.</p>
+      <form class="modal-form" id="signinForm" novalidate>
+        <label>
+          Work email
+          <input type="email" id="signinEmail" name="email" autocomplete="email" placeholder="you@company.com" aria-describedby="signinMsg" />
+        </label>
+        <button type="submit" class="pill solid">
+          <span>Send sign-in link</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="modal-msg mono" id="signinMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Talk to Us Dialog -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="contactTitle">Talk to us</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">×</button>
+      </div>
+      <p>Tell us about your event volume, residency needs, or the spreadsheet you want retired.</p>
+      <form class="modal-form" id="contactForm" novalidate>
+        <label>
+          Work email
+          <input type="email" id="contactEmail" name="email" autocomplete="email" placeholder="you@company.com" aria-describedby="contactMsg" />
+        </label>
+        <label>
+          How can we help?
+          <textarea id="contactNote" name="note" placeholder="Roughly how many runs a month, and which apps need to talk."></textarea>
+        </label>
+        <button type="submit" class="pill solid">
+          <span>Send message</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="modal-msg mono" id="contactMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
